@@ -88,11 +88,13 @@ public class Station : MonoBehaviour
                 {
                     Feedback.Sfx("ready");
                     Feedback.FloatText(above, "ГОТОВО", new Color(0.5f, 1f, 0.55f));
+                    Vfx.Burst("steam", above - Vector3.up * 0.2f);
                 }
                 else if (s == FoodState.Burnt)
                 {
                     Feedback.Sfx("burnt");
                     Feedback.FloatText(above, "ЗГОРІЛО!", new Color(1f, 0.4f, 0.35f));
+                    Vfx.Burst("smoke", above - Vector3.up * 0.2f);
                     Feedback.Toast("Згоріло! Викинь у смітник", new Color(1f, 0.5f, 0.4f));
                 }
             }
@@ -404,6 +406,7 @@ public class Station : MonoBehaviour
 
         // Тон росте з кожним натисканням, останнє закріплюється «дзвіночком»
         Feedback.Sfx("cut", 0.9f, 0.9f + 0.12f * _cutPresses);
+        Vfx.Burst("chop", foodVisual != null ? foodVisual.transform.position : transform.position + Vector3.up * 0.3f);
 
         if (_cutPresses >= need)
         {
