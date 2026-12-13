@@ -229,7 +229,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 562208613171930949}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -271,6 +271,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2215912970926989945
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4661698986900665386}
+  m_Layer: 0
+  m_Name: VisualRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4661698986900665386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2215912970926989945}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4685950126951127775}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4408565487544378813
 GameObject:
   m_ObjectHideFlags: 0
@@ -301,6 +332,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4661698986900665386}
   - {fileID: 8767719987690445071}
   - {fileID: 4890090925211380393}
   m_Father: {fileID: 0}
@@ -318,5 +350,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Alien
   moveSpeed: 1.5
+  turnSpeed: 6
+  wanderRadius: 0.4
+  wanderSpeed: 0.5
+  pauseMin: 0.8
+  pauseMax: 2.5
   body: {fileID: 2126852545182519873}
   orderText: {fileID: 8149754786146865892}
+  visualRoot: {fileID: 4661698986900665386}
+  rookieModels:
+  - {fileID: 919132149155446097, guid: 43d8c2b6fc84f47479c1900061ec60c7, type: 3}
+  - {fileID: 919132149155446097, guid: 3919b253e8f1734409bd6ef75784cc1c, type: 3}
+  - {fileID: 919132149155446097, guid: bf43c6e9bff8080449d9786310b71460, type: 3}
+  vipModels:
+  - {fileID: 919132149155446097, guid: cbb4316eae4439341a591bd246291873, type: 3}
+  - {fileID: 919132149155446097, guid: f34aeede6a1074c4ca8e8243b676d36c, type: 3}
+  - {fileID: 919132149155446097, guid: 1be5825e16a302a4f915b3239bd4681b, type: 3}
+  grumpModels:
+  - {fileID: 919132149155446097, guid: 4e8303a0bdf2cfe4090d8333d2baff9e, type: 3}
+  - {fileID: 919132149155446097, guid: f45e882ef1bf809448ddbdff51468bde, type: 3}
+  - {fileID: 919132149155446097, guid: 9998c987cc939a444b1bcbaae6847971, type: 3}
+  popTime: 0.35
+  reactTime: 0.5
+  urgentBelow: 0.25

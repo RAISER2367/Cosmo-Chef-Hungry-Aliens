@@ -17,6 +17,14 @@ public class Alien : MonoBehaviour
     [SerializeField] Renderer body;
     [SerializeField] TMP_Text orderText;
 
+    [Header("Візуал видів")]
+    [SerializeField] Transform visualRoot;
+    [SerializeField] GameObject[] rookieModels;
+    [SerializeField] GameObject[] vipModels;
+    [SerializeField] GameObject[] grumpModels;
+
+    GameObject _spawnedModel;
+
     [Header("Фідбек")]
     [SerializeField] float popTime = 0.35f;       // поява: «вистрибує» з нуля
     [SerializeField] float reactTime = 0.5f;      // підстрибування і колір при реакції
@@ -53,6 +61,39 @@ public class Alien : MonoBehaviour
         _phase = Random.value * 6.28f;
     }
 
+    void SpawnVisual(string speciesId)
+    {
+        if (_spawnedModel != null) Destroy(_spawnedModel);
+
+        GameObject[] pool = speciesId switch
+        {
+            "vip" => vipModels,
+            "grump" => grumpModels,
+            _ => rookieModels
+        };
+
+        if (pool == null || pool.Length == 0 || visualRoot == null) return;
+
+        GameObject chosen = pool[Random.Range(0, pool.Length)];
+        if (chosen != null)
+        {
+            _spawnedModel = Instantiate(chosen, visualRoot);
+            _spawnedModel.transform.localPosition = Vector3.zero;
+            _spawnedModel.transform.localRotation = Quaternion.identity;
+        }
+
+
+        void ApplyRandomPose(GameObject model)
+        {
+            if (model == null) return;
+
+            // Порожній Animator утримує Т-позу — вимикаємо, якщо контролер не призначений
+            Animator anim = model.GetComponentInChildren<Animator>();
+            if (anim != null && anim.runtimeAnimatorController == null)
+                anim.enabled = false;
+        }
+    }
+
     public void Init(Order order, Transform chef, SpeciesDefinition species)
     {
         _chef = chef;
@@ -60,6 +101,7 @@ public class Alien : MonoBehaviour
         _speciesId = species.id;
 
         moveSpeed = species.moveSpeed;
+        SpawnVisual(species.id);
 
         if (orderText != null)
         {
