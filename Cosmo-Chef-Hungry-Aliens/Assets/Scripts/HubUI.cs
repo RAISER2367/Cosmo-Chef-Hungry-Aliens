@@ -26,8 +26,8 @@ public class HubUI : MonoBehaviour
 
     [Header("Маркетплейс")]
     [SerializeField] Button[] categoryTabButtons; // Порядок: Kitchen, Logistics, Finance, Cosmetic
-    [SerializeField] Color activeTabColor = new Color(0.6f, 0.6f, 0.6f, 1f);
-    [SerializeField] Color inactiveTabColor = Color.white;
+    [SerializeField] Sprite activeTabSprite;      // Сюди перетягнути T_button_hover
+    [SerializeField] Sprite inactiveTabSprite;    // Сюди перетягнути T_button_normal
     [SerializeField] TMP_Text marketWalletText;   // Опційно: баланс всередині самого маркету
     [SerializeField] UpgradeRow rowPrefab;
     [SerializeField] Transform rowsParent;
@@ -207,13 +207,12 @@ public class HubUI : MonoBehaviour
 
         for (int i = 0; i < categoryTabButtons.Length; i++)
         {
-            if (categoryTabButtons[i] == null) continue;
-
-            ColorBlock colors = categoryTabButtons[i].colors;
-            colors.normalColor = i == index ? activeTabColor : inactiveTabColor;
-            colors.selectedColor = colors.normalColor;
-            categoryTabButtons[i].colors = colors;
+            if (categoryTabButtons[i] == null || categoryTabButtons[i].image == null) continue;
+            categoryTabButtons[i].image.sprite = (i == index) ? activeTabSprite : inactiveTabSprite;
         }
+
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
 
         foreach (Transform child in rowsParent) Destroy(child.gameObject);
 
