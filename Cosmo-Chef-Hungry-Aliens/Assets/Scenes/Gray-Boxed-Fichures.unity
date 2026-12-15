@@ -8688,7 +8688,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &695109792
 Transform:
   m_ObjectHideFlags: 0
@@ -8698,8 +8698,8 @@ Transform:
   m_GameObject: {fileID: 695109791}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.193, y: 0.62899995, z: -0.23}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0.193, y: 0.62899995, z: -0.203}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1906596895}
@@ -9553,7 +9553,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &706145887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9664,8 +9664,8 @@ Transform:
   m_GameObject: {fileID: 706145886}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.179, y: 0.62899995, z: -0.045}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: -0.179, y: 0.62899995, z: 0.013}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1906596895}
@@ -15203,6 +15203,7 @@ MonoBehaviour:
   visualRoot: {fileID: 1953683203}
   arriveDuration: 2
   departDuration: 2.2
+  maxBoardingWait: 15
   hoverHeight: 0.08
   hoverSpeed: 2.2
 --- !u!4 &1052586374
@@ -15968,7 +15969,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.024000172, y: 0.599, z: 0.011000391}
-  m_LocalScale: {x: 0.29999995, y: 0.3, z: 0.29999995}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 831869658}
@@ -17403,12 +17404,12 @@ GameObject:
   - component: {fileID: 1198296675}
   - component: {fileID: 1198296674}
   m_Layer: 0
-  m_Name: FoodOnAssemblyTable (1)
+  m_Name: FoodOnPlate (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1198296673
 Transform:
   m_ObjectHideFlags: 0
@@ -17417,12 +17418,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1198296672}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.34000063, y: 1.5999994, z: 0.17333542}
-  m_LocalScale: {x: 0.49999982, y: 5, z: 0.42857143}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.23800044, y: 0.62899995, z: 0.104001254}
+  m_LocalScale: {x: 0.20000002, y: 0.2, z: 0.20000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2131656846}
+  m_Father: {fileID: 1781727516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1198296674
 MonoBehaviour:
@@ -18907,7 +18908,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1356428392
 Transform:
   m_ObjectHideFlags: 0
@@ -18917,8 +18918,8 @@ Transform:
   m_GameObject: {fileID: 1356428391}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.108, y: 0.62899995, z: -0.23}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: -0.108, y: 0.62899995, z: -0.204}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1906596895}
@@ -19058,7 +19059,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1356775615
 Transform:
   m_ObjectHideFlags: 0
@@ -19068,8 +19069,8 @@ Transform:
   m_GameObject: {fileID: 1356775614}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.14, y: 0.62899995, z: -0.054}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0.14, y: 0.62899995, z: 0.023}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1906596895}
@@ -20403,7 +20404,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1488203313
 Transform:
   m_ObjectHideFlags: 0
@@ -20413,8 +20414,8 @@ Transform:
   m_GameObject: {fileID: 1488203312}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.30000108, y: 0.62899995, z: 0.22500038}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0.211, y: 0.62899995, z: 0.22500038}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2011169193}
@@ -21480,12 +21481,12 @@ GameObject:
   - component: {fileID: 1551418440}
   - component: {fileID: 1551418439}
   m_Layer: 0
-  m_Name: FoodOnAssemblyTable (2)
+  m_Name: FoodOnPlate (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1551418438
 Transform:
   m_ObjectHideFlags: 0
@@ -21494,12 +21495,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1551418437}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 0.31142852, y: 1.5999994, z: 0.17333554}
-  m_LocalScale: {x: 0.49999982, y: 5, z: 0.42857143}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.21799995, y: 0.62899995, z: 0.10400133}
+  m_LocalScale: {x: 0.20000002, y: 0.2, z: 0.20000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2131656846}
+  m_Father: {fileID: 1781727516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1551418439
 MonoBehaviour:
@@ -22368,7 +22369,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1632115248
 Transform:
   m_ObjectHideFlags: 0
@@ -22378,8 +22379,8 @@ Transform:
   m_GameObject: {fileID: 1632115247}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.243999, y: 0.62899995, z: -0.231}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: -0.18199873, y: 0.62899995, z: -0.231}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2011169193}
@@ -23657,6 +23658,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2131656846}
+  - {fileID: 1791616276}
+  - {fileID: 1198296673}
+  - {fileID: 1551418438}
   m_Father: {fileID: 382315098}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &1781727517
@@ -23999,12 +24003,12 @@ GameObject:
   - component: {fileID: 1791616278}
   - component: {fileID: 1791616277}
   m_Layer: 0
-  m_Name: FoodOnAssemblyTable (0)
+  m_Name: FoodOnPlate (0)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1791616276
 Transform:
   m_ObjectHideFlags: 0
@@ -24013,12 +24017,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1791616275}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: -0.007143011, y: 1.5999994, z: -0.14499943}
-  m_LocalScale: {x: 0.49999982, y: 5, z: 0.42857143}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.0050001, y: 0.62899995, z: -0.11325909}
+  m_LocalScale: {x: 0.20000002, y: 0.2, z: 0.20000002}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2131656846}
+  m_Father: {fileID: 1781727516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1791616277
 MonoBehaviour:
@@ -25185,7 +25189,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1920707198
 Transform:
   m_ObjectHideFlags: 0
@@ -25195,8 +25199,8 @@ Transform:
   m_GameObject: {fileID: 1920707197}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.244, y: 0.62899995, z: 0.22500038}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: -0.182, y: 0.62899995, z: 0.22500038}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2011169193}
@@ -27081,6 +27085,9 @@ MonoBehaviour:
   - cucumber
   maxIngredients: 3
   rewardPerIngredient: 10
+  basePrepSeconds: 5
+  meatPrepSeconds: 7
+  simplePrepSeconds: 3
   chef: {fileID: 1461630848}
   baseInterval: 14
   peakInterval: 6
@@ -27202,7 +27209,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2072551600
 Transform:
   m_ObjectHideFlags: 0
@@ -27212,8 +27219,8 @@ Transform:
   m_GameObject: {fileID: 2072551599}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.30000114, y: 0.62899995, z: -0.231}
-  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
+  m_LocalPosition: {x: 0.21099997, y: 0.62899995, z: -0.231}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2011169193}
@@ -28218,10 +28225,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.533, z: 0}
   m_LocalScale: {x: 0.7, y: 0.06, z: 0.6}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1791616276}
-  - {fileID: 1198296673}
-  - {fileID: 1551418438}
+  m_Children: []
   m_Father: {fileID: 1781727516}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &2131656847
