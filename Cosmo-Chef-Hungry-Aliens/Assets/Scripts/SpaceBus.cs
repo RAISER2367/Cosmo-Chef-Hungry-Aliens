@@ -13,6 +13,7 @@ public class SpaceBus : MonoBehaviour
     [Header("Налаштування руху")]
     [SerializeField] float arriveDuration = 2.0f;
     [SerializeField] float departDuration = 2.2f;
+    [SerializeField] float maxBoardingWait = 15f; // аварійний ліміт очікування посадки
     [SerializeField] float hoverHeight = 0.08f;
     [SerializeField] float hoverSpeed = 2.2f;
 
@@ -20,6 +21,7 @@ public class SpaceBus : MonoBehaviour
 
     State _state = State.Hidden;
     float _timer;
+    float _boardingTimer;
     bool _wasShift;
     Vector3 _startPos;
     Quaternion _startRot;
@@ -81,6 +83,7 @@ public class SpaceBus : MonoBehaviour
         _startPos = transform.position;
         _startRot = transform.rotation;
 
+        _boardingTimer = 0f;
         _timer = 0f;
         _state = State.Departing;
     }
@@ -112,6 +115,14 @@ public class SpaceBus : MonoBehaviour
 
     void UpdateDeparting()
     {
+        // Чекаємо, доки всі прибульці дійдуть до точки посадки й зникнуть
+        if (FindFirstObjectByType<Alien>() != null && _boardingTimer < maxBoardingWait)
+        {
+            _boardingTimer += Time.deltaTime;
+            UpdateParked();
+            return;
+        }
+
         _timer += Time.deltaTime;
         float t = Mathf.Clamp01(_timer / Mathf.Max(0.01f, departDuration));
 

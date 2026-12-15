@@ -35,6 +35,11 @@ public class OrderManager : MonoBehaviour
     [SerializeField] int maxIngredients = 3;        // як plateCapacity
     [SerializeField] int rewardPerIngredient = 10;
 
+    [Header("Оцінка часу наприкінці зміни")]
+    [SerializeField] float basePrepSeconds = 5f;
+    [SerializeField] float meatPrepSeconds = 7f;
+    [SerializeField] float simplePrepSeconds = 3f;
+
     [SerializeField] Transform chef;
 
     readonly List<Order> _queue = new List<Order>();
@@ -182,6 +187,14 @@ public class OrderManager : MonoBehaviour
         for (int i = _queue.Count - 1; i >= 0; i--)
         {
             Order o = _queue[i];
+
+            // Поки прибулець іде від корабля до свого місця в черзі — витримка не рахується
+            if (!o.alien.HasArrivedAtSpot)
+            {
+                o.alien.SetPatience(1f);
+                continue;
+            }
+
             o.patience -= Time.deltaTime;
 
             float fraction = o.patience / o.maxPatience;
@@ -195,6 +208,24 @@ public class OrderManager : MonoBehaviour
 
             if (o.patience <= 0f) FailOrder(i);
         }
+    }
+
+    float EstimateOrderTime(Order order, SpeciesDefinition species, Vector3 targetSpot)
+    {
+        float walkDist = spawnPoint != null ? Vector3.Distance(spawnPoint.position, targetSpot) : 0f;
+        float walkTime = walkDist / Mathf.Max(0.1f, species.moveSpeed);
+
+        float prepTime = basePrepSeconds;
+        foreach (string ingredient in order.required)
+        {
+            string item = ingredient.ToLower();
+            if (item.Contains("meat") || item.Contains("м'яс"))
+                prepTime += meatPrepSeconds;
+            else
+                prepTime += simplePrepSeconds;
+        }
+
+        return walkTime + prepTime;
     }
 
     void SpawnOrder()
@@ -211,6 +242,19 @@ public class OrderManager : MonoBehaviour
         int count = Random.Range(species.minIngredients, species.maxIngredients + 1);
         for (int i = 0; i < count; i++)
             order.required.Add(PickWeightedFood(species.id));
+
+        int targetIndex = _queue.Count;
+        Vector3 targetSpot = (queueSpots != null && targetIndex < queueSpots.Length && queueSpots[targetIndex] != null)
+            ? queueSpots[targetIndex].position
+            : spawnPoint.position;
+
+        // Якщо до кінця зміни менше часу, ніж потрібно на шлях і приготування страви — не спавнимо
+        float neededTime = EstimateOrderTime(order, species, targetSpot);
+        if (_shiftLeft < neededTime)
+        {
+            Debug.Log($"[Orders] Пропущено спавн {order}: потрібно ~{neededTime:0.0} с, залишилось {_shiftLeft:0.0} с");
+            return;
+        }
 
         order.reward = 0; // більше не використовується, рахує Checkout.BaseCost при видачі
         order.alien = Instantiate(alienPrefab, spawnPoint.position, spawnPoint.rotation);
@@ -349,7 +393,18 @@ public class OrderManager : MonoBehaviour
     {
         _running = false;
 
-        for (int i = _queue.Count - 1; i >= 0; i--) FailOrder(i);
+        // Повертаємо всіх клієнтів, які залишилися на пероні, назад у корабель без штрафу у Lost
+        for (int i = _queue.Count - 1; i >= 0; i--)
+        {
+            Order o = _queue[i];
+            if (o.alien != null)
+            {
+                Vector3 boardPos = spawnPoint != null ? spawnPoint.position : exitPoint.position;
+                o.alien.Leave(boardPos, false,
+                    $"<color=#{ColorUtility.ToHtmlStringRGB(Cyan)}><b>На посадку!</b></color>");
+            }
+            _queue.RemoveAt(i);
+        }
 
         foreach (Station s in FindObjectsByType<Station>(FindObjectsSortMode.None))
             s.ClearContents();
@@ -361,4 +416,4 @@ public class OrderManager : MonoBehaviour
         if (HubUI.Instance != null)
             HubUI.Instance.ShowResult(Served, Lost, Credits);
     }
-}       
+}

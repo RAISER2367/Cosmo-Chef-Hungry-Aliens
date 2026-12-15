@@ -32,6 +32,7 @@ public class Alien : MonoBehaviour
 
     Transform _chef;
     Transform _cam;
+    Vector3 _spawnPos;    // точка появи біля корабля
     Vector3 _spot;        // місце в черзі
     Vector3 _wander;      // поточна точка для нервової ходьби
     Vector3 _goal;        // куди зараз рухаємось (для повороту)
@@ -40,6 +41,8 @@ public class Alien : MonoBehaviour
     float _lookYaw;
     bool _front;
     bool _leaving;
+    bool _reachedQueue;
+    bool _orderRevealed;
 
     string _speciesId;
     string _orderString = "";
@@ -53,6 +56,8 @@ public class Alien : MonoBehaviour
     bool _moving;
     bool _urgent;
     Color _flashColor = Color.white;
+
+    public bool HasArrivedAtSpot => !_leaving && _reachedQueue;
 
     void Awake()
     {
@@ -80,18 +85,18 @@ public class Alien : MonoBehaviour
             _spawnedModel = Instantiate(chosen, visualRoot);
             _spawnedModel.transform.localPosition = Vector3.zero;
             _spawnedModel.transform.localRotation = Quaternion.identity;
+            ApplyRandomPose(_spawnedModel);
         }
+    }
 
+    void ApplyRandomPose(GameObject model)
+    {
+        if (model == null) return;
 
-        void ApplyRandomPose(GameObject model)
-        {
-            if (model == null) return;
-
-            // Порожній Animator утримує Т-позу — вимикаємо, якщо контролер не призначений
-            Animator anim = model.GetComponentInChildren<Animator>();
-            if (anim != null && anim.runtimeAnimatorController == null)
-                anim.enabled = false;
-        }
+        // Порожній Animator утримує Т-позу — вимикаємо, якщо контролер не призначений
+        Animator anim = model.GetComponentInChildren<Animator>();
+        if (anim != null && anim.runtimeAnimatorController == null)
+            anim.enabled = false;
     }
 
     public void Init(Order order, Transform chef, SpeciesDefinition species)
@@ -102,6 +107,10 @@ public class Alien : MonoBehaviour
 
         moveSpeed = species.moveSpeed;
         SpawnVisual(species.id);
+
+        _spawnPos = transform.position;
+        _reachedQueue = false;
+        _orderRevealed = false;
 
         if (orderText != null)
         {
@@ -117,22 +126,25 @@ public class Alien : MonoBehaviour
                 string.Join("\n", order.required);
 
             orderText.text = _orderString;
+            orderText.enabled = false; // покажемо на половині шляху
         }
 
         _spot = _goal = transform.position;
-        _wander = PickWander();
+        _wander = _spot;
     }
 
     public void MoveTo(Vector3 point)
     {
         _spot = point;
-        _wander = PickWander();
+        _wander = _reachedQueue ? PickWander() : point;
     }
 
     public void SetFront(bool front) => _front = front;
 
     public void SetPatience(float fraction)
     {
+        if (!HasArrivedAtSpot) fraction = 1f;
+
         _urgent = fraction < urgentBelow;
 
         // Під час реакції колір задає реакція, а не терпіння
@@ -148,6 +160,7 @@ public class Alien : MonoBehaviour
 
         if (orderText != null)
         {
+            orderText.enabled = true;
             orderText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(color)}><b>{line}</b></color>";
             _textRestoreT = showSeconds;
         }
@@ -159,13 +172,17 @@ public class Alien : MonoBehaviour
         _exit = exit;
         _urgent = false;
         _textRestoreT = 0f;
+        _orderRevealed = true;
 
         // Піде з кольором, що показує настрій
         _flashColor = satisfied ? new Color(0.45f, 0.95f, 0.5f) : new Color(0.95f, 0.4f, 0.35f);
         _reactT = reactTime;
 
         if (orderText != null)
+        {
+            orderText.enabled = true;
             orderText.text = line ?? (satisfied ? "дякую!" : "...");
+        }
     }
 
     void Update()
@@ -187,8 +204,27 @@ public class Alien : MonoBehaviour
                 orderText.text = _orderString;
         }
 
+        UpdateOrderVisibility();
         Move();
         ApplyScale();
+    }
+
+    void UpdateOrderVisibility()
+    {
+        if (_orderRevealed || orderText == null) return;
+
+        float totalDist = Vector2.Distance(
+            new Vector2(_spawnPos.x, _spawnPos.z),
+            new Vector2(_spot.x, _spot.z));
+        float walkedDist = Vector2.Distance(
+            new Vector2(_spawnPos.x, _spawnPos.z),
+            new Vector2(transform.position.x, transform.position.z));
+
+        if (totalDist < 0.1f || walkedDist >= totalDist * 0.5f || FlatNear(_spot))
+        {
+            _orderRevealed = true;
+            orderText.enabled = true;
+        }
     }
 
     void Move()
@@ -196,20 +232,32 @@ public class Alien : MonoBehaviour
         if (_leaving)
         {
             Walk(_exit, moveSpeed);
+            TurnBackTo(_exit); // йде спиною вперед до точки виходу/посадки
             if (FlatNear(_exit)) Destroy(gameObject);
             return;
         }
+
+        if (!_reachedQueue && FlatNear(_spot))
+            _reachedQueue = true;
 
         // Перший у черзі: стоїть на місці і дивиться на Chef
         if (_front)
         {
             Walk(_spot, moveSpeed);
-            if (FlatNear(_spot)) TurnFlat(_chef.position);
+            if (FlatNear(_spot) && _chef != null) TurnFlat(_chef.position);
             else TurnFlat(_goal);
             return;
         }
 
-        // Очікування: стоїть, озирається, потім нервово ходить навколо місця
+        // Ще прямує до свого місця в черзі
+        if (!_reachedQueue)
+        {
+            Walk(_spot, moveSpeed);
+            TurnFlat(_goal);
+            return;
+        }
+
+        // Очікування в черзі: стоїть, озирається, потім нервово ходить навколо місця
         if (_pause > 0f)
         {
             _pause -= Time.deltaTime;
@@ -250,7 +298,7 @@ public class Alien : MonoBehaviour
             _baseScale.z * k * (1f - bob * 0.5f));
 
         // Нетерплячий клієнт: текст пульсує
-        if (orderText != null)
+        if (orderText != null && orderText.enabled)
         {
             float pulse = _urgent ? 1f + 0.12f * Mathf.Sin(Time.time * 9f) : 1f;
             orderText.transform.localScale = _textBaseScale * pulse;
@@ -300,6 +348,16 @@ public class Alien : MonoBehaviour
 
         transform.rotation = Quaternion.Slerp(transform.rotation,
             Quaternion.LookRotation(dir), turnSpeed * Time.deltaTime);
+    }
+
+    void TurnBackTo(Vector3 point)
+    {
+        Vector3 awayDir = transform.position - point;
+        awayDir.y = 0f;
+        if (awayDir.sqrMagnitude < 0.001f) return;
+
+        transform.rotation = Quaternion.Slerp(transform.rotation,
+            Quaternion.LookRotation(awayDir), turnSpeed * Time.deltaTime);
     }
 
     void TurnFlatYaw(float yaw)
